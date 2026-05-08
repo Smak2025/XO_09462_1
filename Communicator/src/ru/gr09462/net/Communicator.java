@@ -39,7 +39,8 @@ public class Communicator {
                     }
                 }
             } catch (Exception e) {
-                System.out.println("Ошибка чтения данных");
+                System.err.println("Ошибка чтения данных");
+                System.err.println(e.getMessage());
                 stop();
             }
         }).start();
