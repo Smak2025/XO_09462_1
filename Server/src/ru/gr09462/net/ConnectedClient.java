@@ -1,5 +1,6 @@
 package ru.gr09462.net;
 
+import ru.gr09462.game.Game;
 import ru.gr09462.game.State;
 
 import java.net.NetworkInterface;
@@ -8,10 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ConnectedClient {
-    private Communicator communicator;
+    private final Communicator communicator;
     private static final List<ConnectedClient> clients = new ArrayList< >();
     private UserRole role = null;
     private ConnectedClient opponent = null;
+    private Game game;
 
     public ConnectedClient(Socket socket){
         communicator = new Communicator(socket);
@@ -36,7 +38,10 @@ public class ConnectedClient {
         activateGame(this, opponent);
     }
 
-    private void activateGame(ConnectedClient c1, ConnectedClient c2){
+
+    private static void activateGame(ConnectedClient c1, ConnectedClient c2){
+        c1.game = new Game();
+        c2.game = new Game();
         var data = MessageType.ACTIVATE.toString()
                 + ProtocolConstants.COMMAND_SEPARATOR;
         c1.sendData(data);
@@ -73,6 +78,7 @@ public class ConnectedClient {
     private void parseData(String data){
         nextStep(this,opponent,data);
     }
+
 
     public void stop(){
         communicator.stop();

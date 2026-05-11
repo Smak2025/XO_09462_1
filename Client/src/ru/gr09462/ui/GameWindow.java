@@ -3,12 +3,10 @@ package ru.gr09462.ui;
 
 import ru.gr09462.game.Board;
 import ru.gr09462.game.State;
-import ru.gr09462.net.MessageType;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -24,7 +22,7 @@ public class GameWindow extends JFrame {
     }
     public GameWindow(Board board) {
         this.board=board;
-        buttons = new JButton[board.getRows()][board.getCols()];
+        buttons = new JButton[board.getSize()][board.getSize()];
         setTitle("Крестики Нолики");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(400, 400));
@@ -38,10 +36,10 @@ public class GameWindow extends JFrame {
         JPanel field = new JPanel();
         field.setBackground(Color.WHITE);
         add(field, BorderLayout.CENTER);
-        var layout = new GridLayout(0, board.getCols(), 4, 4);
+        var layout = new GridLayout(0, board.getSize(), 4, 4);
         field.setLayout(layout);
-        for (int i = 0; i < board.getRows(); i++) {
-            for (int j = 0; j < board.getCols(); j++) {
+        for (int i = 0; i < board.getSize(); i++) {
+            for (int j = 0; j < board.getSize(); j++) {
                 buttons[i][j] = new JButton();
                 buttons[i][j].setContentAreaFilled(false);
                 setButtonContent(i, j, board.getCellState(i, j));
@@ -73,8 +71,8 @@ public class GameWindow extends JFrame {
     }
 
     public void updateButtons(){
-        for (int row = 0; row < board.getRows(); row++) {
-            for (int col = 0; col < board.getCols(); col++) {
+        for (int row = 0; row < board.getSize(); row++) {
+            for (int col = 0; col < board.getSize(); col++) {
                 var state = board.getCellState(row, col);
                 var symb = switch(state) {
                     case X -> "X";
